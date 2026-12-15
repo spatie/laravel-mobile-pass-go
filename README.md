@@ -39,7 +39,7 @@ func Options() laravel.Options {
 }
 ```
 
-This package requires Laravel Go `go.laravel.com v0.2.0` or newer.
+This package requires Laravel Go `go.laravel.com v0.3.0` or newer.
 
 ## Usage
 
