@@ -1,8 +1,10 @@
 ---
 title: Support us
-weight: 100
+weight: 2
 ---
 
-[<img src="https://spatie.be/github-ad-image/{{repository}}.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/{{repository}})
+[<img src="https://spatie.be/github-ad-image/laravel-mobile-pass-go.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/laravel-mobile-pass-go)
 
-You can support our open source work by [buying one of our paid products](https://spatie.be/open-source/support-us) or sending us a postcard. Find our address on [our contact page](https://spatie.be/about-us).
+We invest a lot of resources into creating our [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
+
+We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).

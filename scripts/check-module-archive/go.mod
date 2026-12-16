@@ -1,4 +1,4 @@
-module github.com/spatie/package-template-laravel-go/scripts/check-module-archive
+module github.com/spatie/laravel-mobile-pass-go/scripts/check-module-archive
 
 go 1.27
 

@@ -1,61 +1,62 @@
-# {{description}}
+# Generate mobile passes for iOS and Android
 
-[![Latest version](https://img.shields.io/github/v/release/{{owner}}/{{repository}}?style=flat-square)](https://github.com/{{owner}}/{{repository}}/releases)
-[![Tests](https://img.shields.io/github/actions/workflow/status/{{owner}}/{{repository}}/ci.yml?branch=main&style=flat-square)](https://github.com/{{owner}}/{{repository}}/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/{{owner}}/{{repository}}.svg)](https://pkg.go.dev/github.com/{{owner}}/{{repository}})
+[![Latest version](https://img.shields.io/github/v/release/spatie/laravel-mobile-pass-go?style=flat-square)](https://github.com/spatie/laravel-mobile-pass-go/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/spatie/laravel-mobile-pass-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/laravel-mobile-pass-go/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/spatie/laravel-mobile-pass-go.svg)](https://pkg.go.dev/github.com/spatie/laravel-mobile-pass-go)
 
-{{description}}
+Using this package you can generate mobile passes for Apple Wallet and Google Wallet in Laravel Go. Possible use cases are boarding passes, event tickets, coupons, store cards, membership cards, gift cards etc.
+
+You can even push out updates to issued passes, making sure that they are always up-to-date on your users' devices.
+
+Here's an example of a boarding pass that you can generate with this package.
+
+![boarding pass](docs/images/boarding.jpg)
+
+And here's an example of a coupon.
+
+![coupon](docs/images/coupon.jpg)
+
+## Try it live
+
+A live demo of the original PHP package runs at [mobile-pass-demo.spatie.be](https://mobile-pass-demo.spatie.be). Generate every pass type, install it on your iPhone, and push a live update to your device. Source: [spatie/laravel-mobile-pass-demo](https://github.com/spatie/laravel-mobile-pass-demo).
+
+The original package has been made in collaboration with [Dan Johnson](https://github.com/danjohnson95).
 
 ## Support us
 
-[<img src="https://spatie.be/github-ad-image/{{repository}}.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/{{repository}})
+[<img src="https://spatie.be/github-ad-image/laravel-mobile-pass-go.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/laravel-mobile-pass-go)
 
 We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
 
 We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
 
-## Installation
+## Documentation
 
-Requires Go 1.27 or newer. After the first release:
+You can find the full documentation on how to use this package on [our documentation site](https://spatie.be/docs/laravel-mobile-pass-go/v1/introduction).
 
-```sh
-go get github.com/{{owner}}/{{repository}}@v0.1.0
-```
-
-During development, use `go work init . ../{{repository}}` from a neighboring application instead of committing a local `replace` directive.
-
-Install the package explicitly in `bootstrap/app.go`:
+Requires Go 1.27 and Laravel Go v0.3.0. Install with `go get github.com/spatie/laravel-mobile-pass-go`, add `mobilepass.New()` to your application's `Packages`, then follow [Installation & setup](docs/installation-setup.md).
 
 ```go
-import (
-    "github.com/{{owner}}/{{repository}}"
-    laravel "go.laravel.com"
-)
-
-func Options() laravel.Options {
-    return laravel.Options{
-        Packages: []laravel.Package{ {{package_name}}.New() },
-    }
+pass, err := mobilepass.NewApple(mobilepass.EventTicket).
+    Serial("BTL-SHEA-0042").
+    Set(mobilepass.Payload{"description": "The Beatles at Shea Stadium"}).
+    Field("attendee", "John Lennon", mobilepass.Payload{"label": "Name"}).
+    Save(r)
+if err != nil {
+    return web.Fail(err)
 }
+return pass.Response(r)
 ```
 
-This package requires Laravel Go `go.laravel.com v0.3.0` or newer.
-
-## Usage
-
-```go
-message := {{package_name}}.From(r).Message
-```
-
-`r` is the handler's `*web.Request`. From a job or listener, pass its `context.Context` instead. The service defaults to `Hello from Spatie!`. Set `{{env_prefix}}_MESSAGE` or pass a callback to `New(func(cfg *{{package_name}}.Config) { cfg.Message = "Custom message" })`. Explicit callbacks run after environment defaults. Set `cfg.Service` to supply a service instance instead of creating one from `cfg.Message`.
-
-See the [documentation](https://spatie.be/docs/{{repository}}/v1/introduction).
+This ports PHP v1.13.0 using native payload maps, model events, configurable model adapters and action functions. Read the [differences from PHP](docs/introduction.md#differences-from-php) before migrating an application.
 
 ## Testing
 
-```sh
+```bash
 go test -race ./...
 ```
+
+The tests use real SQLite persistence and Laravel's HTTP fakes. They do not call Apple or Google.
 
 ## Changelog
 
@@ -63,7 +64,7 @@ Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed re
 
 ## Contributing
 
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details. Coding agents should read [AGENTS.md](AGENTS.md) and load the relevant skills in `.agents/skills/`.
+Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 ## Security Vulnerabilities
 
@@ -71,8 +72,9 @@ Please review [our security policy](SECURITY.md) on how to report security vulne
 
 ## Credits
 
+- [Dan Johnson](https://github.com/danjohnson95)
 - [Freek Van der Herten](https://github.com/freekmurze)
-- [All Contributors](https://github.com/{{owner}}/{{repository}}/graphs/contributors)
+- [All Contributors](https://github.com/spatie/laravel-mobile-pass-go/graphs/contributors)
 
 ## License
 
