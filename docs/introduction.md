@@ -20,7 +20,7 @@ The original PHP package's [live demo](https://mobile-pass-demo.spatie.be) lets 
 
 ## Differences from PHP
 
-This package ports `spatie/laravel-mobile-pass` 1.13.0 to Laravel Go v0.3.0.
+This package ports `spatie/laravel-mobile-pass` 1.13.0 to Laravel Go v0.4.0.
 
 - Install the package explicitly with `mobilepass.New()`. Routes, migrations and the configured update job register with Laravel. There is no vendor publishing, route macro or PHP facade.
 - Build with `NewApple` or `NewGoogle`, then work with the returned `MobilePass` model. `Set(Payload{...})` uses Apple or Google native keys instead of PHP's type-specific setter classes and value objects. Nested maps replace that whole key, so include all values you want to keep. Maps belong to their builder and must not be mutated concurrently.
