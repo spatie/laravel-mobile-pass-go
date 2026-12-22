@@ -34,7 +34,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 
 You can find the full documentation on how to use this package on [our documentation site](https://spatie.be/docs/laravel-mobile-pass-go/v1/introduction).
 
-Requires Go 1.27 and Laravel Go v0.4.0. Install with `go get github.com/spatie/laravel-mobile-pass-go`, add `mobilepass.New()` to your application's `Packages`, then follow [Installation & setup](docs/installation-setup.md).
+Requires Go 1.27 and Laravel Go v0.5.0. Install with `go get github.com/spatie/laravel-mobile-pass-go`, add `mobilepass.New()` to your application's `Packages`, then follow [Installation & setup](docs/installation-setup.md).
 
 ```go
 pass, err := mobilepass.NewApple(mobilepass.EventTicket).

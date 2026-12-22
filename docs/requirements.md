@@ -3,7 +3,7 @@ title: Requirements
 weight: 3
 ---
 
-This package needs Go 1.27+ and Laravel Go v0.4.0.
+This package needs Go 1.27+ and Laravel Go v0.5.0.
 
 ZIP generation and pass signing run in Go. You don't need PHP, OpenSSL command-line tools or a ZIP extension.
 

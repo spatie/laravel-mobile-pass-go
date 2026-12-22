@@ -5,7 +5,7 @@ go 1.27
 require (
 	github.com/digitorus/pkcs7 v0.0.0-20261207145846-7cfcfa4eef35
 	github.com/google/uuid v1.6.0
-	go.laravel.com v0.4.0
+	go.laravel.com v0.5.0
 	golang.org/x/text v0.44.0
 	software.sslmate.com/src/go-pkcs12 v0.8.0
 )
